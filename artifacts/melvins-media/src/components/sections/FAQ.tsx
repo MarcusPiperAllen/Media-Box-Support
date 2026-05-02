@@ -15,7 +15,7 @@ const faqs = [
   {
     question: "Do you offer in-home setup?",
     answer:
-      "Yes, we come directly to your location. We help you get your device connected to your TV and Wi-Fi, and we walk you through how to use it before we leave.",
+      "Yes, we come directly to your location across San Antonio. We help you get your device connected to your TV and Wi-Fi, and we walk you through how to use it before we leave.",
   },
   {
     question: "What if my device stops working after setup?",
@@ -30,13 +30,13 @@ const faqs = [
   {
     question: "How do I get started?",
     answer:
-      "Fill out the contact form on this page or call or email us directly. We will get back to you quickly to schedule a visit that works for your schedule.",
+      "Fill out the contact form on this page or call or email us directly at 210-693-2352 or help@gmail.com. We will get back to you quickly to schedule a visit that works for your schedule.",
   },
 ];
 
 export default function FAQ() {
   return (
-    <section id="faq" className="py-20 md:py-32 bg-muted/40 border-t border-border">
+    <section id="faq" className="py-20 md:py-28 bg-white">
       <div className="container mx-auto px-4 md:px-6">
         <motion.div
           className="max-w-3xl mx-auto"
@@ -46,11 +46,17 @@ export default function FAQ() {
           transition={{ duration: 0.55 }}
         >
           <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/8 text-primary text-sm font-semibold mb-5 border border-primary/15">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-50 text-purple-700 text-xs font-bold mb-5 border border-purple-200 uppercase tracking-wider">
               Common Questions
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground tracking-tight">
-              Frequently Asked Questions
+            <h2
+              className="text-3xl md:text-4xl lg:text-5xl font-black mb-4 text-foreground tracking-tight"
+              style={{ fontFamily: "'Space Grotesk', 'Inter', sans-serif" }}
+            >
+              Frequently Asked{" "}
+              <span className="bg-gradient-to-r from-fuchsia-600 to-purple-700 bg-clip-text text-transparent">
+                Questions
+              </span>
             </h2>
             <p className="text-lg text-muted-foreground">
               Have another question? Reach out through the contact form below.
@@ -62,10 +68,10 @@ export default function FAQ() {
               <AccordionItem
                 key={index}
                 value={`item-${index}`}
-                className="bg-card border border-border rounded-2xl px-6 py-1 data-[state=open]:border-accent/40 transition-all duration-200"
+                className="bg-white border border-border rounded-2xl px-6 py-1 data-[state=open]:border-purple-300 data-[state=open]:shadow-lg data-[state=open]:shadow-purple-500/10 transition-all duration-200"
                 data-testid={`faq-item-${index}`}
               >
-                <AccordionTrigger className="text-left font-semibold text-foreground hover:text-accent hover:no-underline py-5 text-base">
+                <AccordionTrigger className="text-left font-bold text-foreground hover:text-purple-600 hover:no-underline py-5 text-base">
                   {faq.question}
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground leading-relaxed pb-5 text-sm">

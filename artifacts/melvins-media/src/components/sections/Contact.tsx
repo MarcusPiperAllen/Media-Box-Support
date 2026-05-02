@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Mail, Phone, Send, CheckCircle } from "lucide-react";
+import { Mail, Phone, Send, CheckCircle, MapPin } from "lucide-react";
 import { useState } from "react";
 import {
   Form,
@@ -30,12 +30,7 @@ export default function Contact() {
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      phone: "",
-      message: "",
-    },
+    defaultValues: { name: "", email: "", phone: "", message: "" },
   });
 
   function onSubmit(values: ContactFormValues) {
@@ -44,9 +39,19 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-20 md:py-32 bg-background border-t border-border">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start max-w-5xl mx-auto">
+    <section
+      id="contact"
+      className="relative py-20 md:py-28 overflow-hidden text-white"
+      style={{
+        background:
+          "radial-gradient(ellipse at top right, #6b21a8 0%, transparent 55%), radial-gradient(ellipse at bottom left, #1e1b4b 0%, transparent 60%), linear-gradient(135deg, #1a0b2e 0%, #2d1b4e 50%, #1e1b4b 100%)",
+      }}
+    >
+      <div className="absolute top-1/3 -right-32 w-[400px] h-[400px] rounded-full bg-fuchsia-600/20 blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 -left-32 w-[400px] h-[400px] rounded-full bg-cyan-500/15 blur-[120px] pointer-events-none" />
+
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start max-w-6xl mx-auto">
           {/* Left: Info */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -54,28 +59,34 @@ export default function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.55 }}
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 text-accent text-sm font-semibold mb-6 border border-accent/20">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-bold mb-6 uppercase tracking-wider">
               Get In Touch
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-5 text-foreground tracking-tight">
-              Request Setup Help
+            <h2
+              className="text-3xl md:text-4xl lg:text-5xl font-black mb-5 tracking-tight leading-tight"
+              style={{ fontFamily: "'Space Grotesk', 'Inter', sans-serif" }}
+            >
+              Request{" "}
+              <span className="bg-gradient-to-r from-fuchsia-400 to-cyan-400 bg-clip-text text-transparent">
+                Setup Help
+              </span>
             </h2>
-            <p className="text-lg text-muted-foreground mb-10 leading-relaxed">
+            <p className="text-lg text-white/75 mb-10 leading-relaxed">
               Fill out the form and we will get back to you quickly to schedule a visit. You can also reach us directly by phone or email.
             </p>
 
-            <div className="space-y-6">
+            <div className="space-y-5">
               <a
                 href="mailto:help@gmail.com"
-                className="flex items-center gap-4 group"
+                className="flex items-center gap-4 group p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-fuchsia-400/40 transition-all"
                 data-testid="link-email"
               >
-                <div className="w-12 h-12 rounded-2xl bg-primary/8 flex items-center justify-center text-primary group-hover:bg-accent/10 group-hover:text-accent transition-colors">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-fuchsia-500 to-purple-700 flex items-center justify-center text-white shadow-md shadow-fuchsia-500/30 shrink-0">
                   <Mail size={20} />
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground font-medium uppercase tracking-wide mb-0.5">Email</p>
-                  <p className="font-semibold text-foreground group-hover:text-accent transition-colors">
+                  <p className="text-xs text-white/50 font-bold uppercase tracking-wider mb-0.5">Email Us</p>
+                  <p className="font-bold text-white group-hover:text-fuchsia-300 transition-colors">
                     help@gmail.com
                   </p>
                 </div>
@@ -83,19 +94,29 @@ export default function Contact() {
 
               <a
                 href="tel:2106932352"
-                className="flex items-center gap-4 group"
+                className="flex items-center gap-4 group p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-cyan-400/40 transition-all"
                 data-testid="link-phone"
               >
-                <div className="w-12 h-12 rounded-2xl bg-primary/8 flex items-center justify-center text-primary group-hover:bg-accent/10 group-hover:text-accent transition-colors">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-md shadow-cyan-500/30 shrink-0">
                   <Phone size={20} />
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground font-medium uppercase tracking-wide mb-0.5">Phone</p>
-                  <p className="font-semibold text-foreground group-hover:text-accent transition-colors">
+                  <p className="text-xs text-white/50 font-bold uppercase tracking-wider mb-0.5">Call Us</p>
+                  <p className="font-bold text-white group-hover:text-cyan-300 transition-colors">
                     210-693-2352
                   </p>
                 </div>
               </a>
+
+              <div className="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-violet-700 flex items-center justify-center text-white shadow-md shadow-purple-500/30 shrink-0">
+                  <MapPin size={20} />
+                </div>
+                <div>
+                  <p className="text-xs text-white/50 font-bold uppercase tracking-wider mb-0.5">Service Area</p>
+                  <p className="font-bold text-white">San Antonio, TX</p>
+                </div>
+              </div>
             </div>
           </motion.div>
 
@@ -105,15 +126,17 @@ export default function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="bg-card border border-border rounded-3xl p-8 shadow-sm"
+            className="bg-white rounded-3xl p-7 md:p-9 shadow-2xl shadow-purple-900/40 text-foreground"
           >
             {submitted ? (
-              <div className="flex flex-col items-center justify-center text-center py-8 gap-4">
-                <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center text-accent">
+              <div className="flex flex-col items-center justify-center text-center py-10 gap-4">
+                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-fuchsia-500 to-purple-700 flex items-center justify-center text-white shadow-lg shadow-fuchsia-500/30">
                   <CheckCircle size={36} />
                 </div>
-                <h3 className="text-xl font-bold text-foreground">Message Sent</h3>
-                <p className="text-muted-foreground">
+                <h3 className="text-2xl font-bold text-foreground" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+                  Message Sent
+                </h3>
+                <p className="text-muted-foreground max-w-sm">
                   Thanks for reaching out. We will get back to you soon to schedule your setup.
                 </p>
                 <Button
@@ -130,16 +153,22 @@ export default function Contact() {
             ) : (
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+                  <h3 className="text-xl font-bold mb-1" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+                    Send us a message
+                  </h3>
+                  <p className="text-sm text-muted-foreground !mt-0 mb-2">
+                    Fill in the details below and we'll be in touch.
+                  </p>
                   <FormField
                     control={form.control}
                     name="name"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Full Name</FormLabel>
+                        <FormLabel className="font-semibold">Full Name</FormLabel>
                         <FormControl>
                           <Input
                             placeholder="Your name"
-                            className="rounded-xl"
+                            className="rounded-xl h-11"
                             data-testid="input-name"
                             {...field}
                           />
@@ -153,12 +182,12 @@ export default function Contact() {
                     name="email"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Email Address</FormLabel>
+                        <FormLabel className="font-semibold">Email Address</FormLabel>
                         <FormControl>
                           <Input
                             type="email"
                             placeholder="your@email.com"
-                            className="rounded-xl"
+                            className="rounded-xl h-11"
                             data-testid="input-email"
                             {...field}
                           />
@@ -172,12 +201,12 @@ export default function Contact() {
                     name="phone"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Phone Number</FormLabel>
+                        <FormLabel className="font-semibold">Phone Number</FormLabel>
                         <FormControl>
                           <Input
                             type="tel"
                             placeholder="(210) 000-0000"
-                            className="rounded-xl"
+                            className="rounded-xl h-11"
                             data-testid="input-phone"
                             {...field}
                           />
@@ -191,7 +220,7 @@ export default function Contact() {
                     name="message"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>How can we help?</FormLabel>
+                        <FormLabel className="font-semibold">How can we help?</FormLabel>
                         <FormControl>
                           <Textarea
                             placeholder="Describe your setup needs or questions..."
@@ -206,7 +235,7 @@ export default function Contact() {
                   />
                   <Button
                     type="submit"
-                    className="w-full h-12 rounded-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold text-base"
+                    className="w-full h-12 rounded-full bg-gradient-to-r from-fuchsia-600 to-purple-700 hover:from-fuchsia-500 hover:to-purple-600 text-white font-bold text-base shadow-lg shadow-fuchsia-600/30"
                     data-testid="button-submit"
                   >
                     Request Setup Help

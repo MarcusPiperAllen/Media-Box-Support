@@ -1,89 +1,120 @@
 import { motion } from "framer-motion";
-import { PackageSearch, ArrowRight, TvMinimal } from "lucide-react";
+import { PackageSearch, ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import mediaBoxImage from "@assets/media-box-hero.png";
+
+const features = [
+  "Reliable, high-quality media box hardware",
+  "Expert recommendations based on your TV and needs",
+  "In-home connection to your TV and Wi-Fi included",
+  "Full walkthrough of the remote and menus",
+  "Ongoing customer support after purchase",
+];
+
+function scrollToContact() {
+  const element = document.querySelector("#contact");
+  if (element) {
+    const offset = 100;
+    const bodyRect = document.body.getBoundingClientRect().top;
+    const elementRect = element.getBoundingClientRect().top;
+    window.scrollTo({ top: elementRect - bodyRect - offset, behavior: "smooth" });
+  }
+}
 
 export default function Devices() {
-  const scrollToContact = () => {
-    const element = document.querySelector("#contact");
-    if (element) {
-      const offset = 80;
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      window.scrollTo({ top: elementPosition - offset, behavior: "smooth" });
-    }
-  };
-
   return (
-    <section id="devices" className="py-20 md:py-32 bg-muted/50 border-y border-border">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-6">
-              <PackageSearch size={16} />
-              Device Sales & Guidance
-            </div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-foreground tracking-tight">
-              The Right Box For Your TV
-            </h2>
-            <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-              Not sure which media box is right for you? We sell reliable, high-quality home entertainment media box devices. But we don't just sell you a box—we include complete setup guidance with every purchase.
-            </p>
-            <ul className="space-y-4 mb-8">
-              {[
-                "Expert recommendations based on your needs",
-                "High-quality, reliable media box hardware",
-                "In-home connection to your TV and Wi-Fi included",
-                "Full walkthrough of the remote and menus"
-              ].map((item, i) => (
-                <li key={i} className="flex items-start gap-3">
-                  <div className="mt-1 w-5 h-5 rounded-full bg-accent/20 flex items-center justify-center shrink-0">
-                    <div className="w-2 h-2 rounded-full bg-accent"></div>
-                  </div>
-                  <span className="text-foreground font-medium">{item}</span>
-                </li>
-              ))}
-            </ul>
-            <Button 
-              onClick={scrollToContact}
-              className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-8 h-12"
-            >
-              Ask About Devices
-              <ArrowRight className="ml-2 w-4 h-4" />
-            </Button>
-          </motion.div>
+    <section
+      id="devices"
+      className="relative py-20 md:py-32 overflow-hidden text-white"
+      style={{
+        background:
+          "radial-gradient(ellipse at top left, #4c1d95 0%, transparent 50%), linear-gradient(135deg, #0f0a1f 0%, #1e1b4b 50%, #0f0a1f 100%)",
+      }}
+    >
+      {/* Background grid */}
+      <div
+        className="absolute inset-0 opacity-[0.05] pointer-events-none"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
+          backgroundSize: "80px 80px",
+        }}
+      />
+      <div className="absolute top-1/3 left-1/4 w-[400px] h-[400px] rounded-full bg-purple-600/20 blur-[120px] pointer-events-none" />
 
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* Image */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="relative"
+            className="relative order-2 lg:order-1"
           >
-            <div className="aspect-square max-w-md mx-auto relative">
-              {/* Abstract device representation */}
-              <div className="absolute inset-0 bg-primary rounded-3xl rotate-3 opacity-10"></div>
-              <div className="absolute inset-0 bg-card rounded-3xl border border-border shadow-xl p-8 flex flex-col justify-between">
-                <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center">
-                  <TvMinimal className="w-8 h-8 text-primary" />
-                </div>
-                <div className="space-y-4">
-                  <div className="h-4 w-1/3 bg-muted rounded-full"></div>
-                  <div className="h-2 w-3/4 bg-muted rounded-full"></div>
-                  <div className="h-2 w-2/3 bg-muted rounded-full"></div>
-                </div>
-                <div className="mt-8 p-4 rounded-xl bg-accent/10 border border-accent/20">
-                  <p className="text-accent-foreground/90 font-medium text-sm">
-                    "Melvin brought the perfect box for my older TV and had it running in 20 minutes."
-                  </p>
-                </div>
-              </div>
+            <div className="relative aspect-square max-w-md mx-auto">
+              <div className="absolute inset-0 bg-gradient-to-br from-fuchsia-500/40 to-cyan-400/30 blur-3xl rounded-full" />
+              <img
+                src={mediaBoxImage}
+                alt="Home entertainment media box device"
+                className="relative z-10 w-full h-full object-contain drop-shadow-2xl"
+              />
             </div>
+          </motion.div>
+
+          {/* Content */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="order-1 lg:order-2"
+          >
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-bold mb-6 uppercase tracking-wider">
+              <PackageSearch size={14} />
+              Devices We Sell & Set Up
+            </div>
+            <h2
+              className="text-3xl md:text-4xl lg:text-5xl font-black mb-6 tracking-tight leading-tight"
+              style={{ fontFamily: "'Space Grotesk', 'Inter', sans-serif" }}
+            >
+              The Right{" "}
+              <span className="bg-gradient-to-r from-fuchsia-400 to-cyan-400 bg-clip-text text-transparent">
+                Media Box
+              </span>{" "}
+              For Your Home
+            </h2>
+            <p className="text-lg text-white/75 mb-8 leading-relaxed">
+              We sell reliable home entertainment media box devices and include complete setup guidance with every purchase. You won't be left to figure it out alone.
+            </p>
+
+            <ul className="space-y-3 mb-9">
+              {features.map((item, i) => (
+                <motion.li
+                  key={i}
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.08, duration: 0.4 }}
+                  className="flex items-start gap-3"
+                >
+                  <div className="mt-0.5 w-6 h-6 rounded-full bg-gradient-to-br from-fuchsia-500 to-purple-600 flex items-center justify-center shrink-0 shadow-md shadow-fuchsia-500/30">
+                    <Check size={14} strokeWidth={3} className="text-white" />
+                  </div>
+                  <span className="text-white/90 font-medium">{item}</span>
+                </motion.li>
+              ))}
+            </ul>
+
+            <Button
+              onClick={scrollToContact}
+              className="bg-gradient-to-r from-fuchsia-600 to-purple-700 hover:from-fuchsia-500 hover:to-purple-600 text-white rounded-full px-8 h-13 font-bold shadow-lg shadow-fuchsia-600/40 group"
+              size="lg"
+              data-testid="button-devices-cta"
+            >
+              Ask About Devices
+              <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Button>
           </motion.div>
         </div>
       </div>
