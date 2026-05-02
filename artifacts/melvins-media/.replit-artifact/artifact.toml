@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Melvin's Media Box Setup"
+version = "1.0.0"
+id = "artifacts/melvins-media"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22386
+
+[services.development]
+run = "pnpm --filter @workspace/melvins-media run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/melvins-media", "run", "build" ]
+publicDir = "artifacts/melvins-media/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22386"
+BASE_PATH = "/"
